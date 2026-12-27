@@ -1,0 +1,145 @@
+{
+  "updated_utc": "2026-12-27T16:28:22Z",
+  "fred": {
+    "walcl_t": {
+      "value": 6.75,
+      "date": "2026-12-16",
+      "chg_1obs": 0.007,
+      "chg_4obs": 0.009
+    },
+    "tga_b": {
+      "value": 849.7,
+      "date": "2026-12-16",
+      "chg_1obs": -17.8,
+      "chg_4obs": -66.9
+    },
+    "on_rrp_b": {
+      "value": 0.85,
+      "date": "2026-12-24",
+      "chg_1obs": -0.57,
+      "chg_4obs": 0.38
+    },
+    "reserves_t": {
+      "value": 2.996,
+      "date": "2026-12-16",
+      "chg_1obs": 0.004,
+      "chg_4obs": 0.016
+    },
+    "net_liquidity_t": 5.899,
+    "sofr_iorb": {
+      "latest_bps": 4.0,
+      "avg_5d_bps": 2.6,
+      "date": "2026-12-23"
+    },
+    "dgs2": {
+      "value": 4.85,
+      "sma10": 4.77,
+      "below_sma10": false,
+      "consecutive_closes_below_sma10": 0,
+      "date": "2026-12-22"
+    },
+    "dgs10": {
+      "value": 5.02,
+      "date": "2026-12-22",
+      "chg_1obs": 0.0,
+      "chg_4obs": 0.12
+    },
+    "tips_5y_real": {
+      "value": 2.7,
+      "date": "2026-12-22",
+      "chg_1obs": -0.03,
+      "chg_4obs": 0.04
+    },
+    "breakeven_5y5y": {
+      "value": 2.18,
+      "date": "2026-12-24",
+      "chg_1obs": 0.02,
+      "chg_4obs": 0.03
+    },
+    "hy_oas_bps": {
+      "value": 355.0,
+      "date": "2026-12-23",
+      "chg_1obs": -3.0,
+      "chg_4obs": -16.0
+    },
+    "bbb_oas_bps": {
+      "value": 121.0,
+      "date": "2026-12-23",
+      "chg_1obs": -1.0,
+      "chg_4obs": -4.0
+    }
+  },
+  "market": {
+    "dxy": {
+      "close": 106.06,
+      "date": "2026-12-24",
+      "sma10": 106.08,
+      "below_sma10": true,
+      "consecutive_closes_below_10d": 1,
+      "sma200": 100.85,
+      "pct_vs_200d": 5.17
+    },
+    "spy": {
+      "close": 740.23,
+      "date": "2026-12-24",
+      "sma10": 716.88,
+      "below_sma10": false,
+      "consecutive_closes_below_10d": 0,
+      "sma200": 737.04,
+      "pct_vs_200d": 0.43
+    },
+    "rsp": {
+      "close": 217.85,
+      "date": "2026-12-24",
+      "sma10": 212.94,
+      "below_sma10": false,
+      "consecutive_closes_below_10d": 0,
+      "sma200": 210.75,
+      "pct_vs_200d": 3.37
+    },
+    "iwm": {
+      "close": 268.07,
+      "date": "2026-12-24",
+      "sma10": 263.9,
+      "below_sma10": false,
+      "consecutive_closes_below_10d": 0,
+      "sma200": 280.38,
+      "pct_vs_200d": -4.39
+    },
+    "kre": {
+      "close": 61.54,
+      "date": "2026-12-24",
+      "sma10": 61.13,
+      "below_sma10": false,
+      "consecutive_closes_below_10d": 0,
+      "sma200": 70.7,
+      "pct_vs_200d": -12.96
+    },
+    "xlf": {
+      "close": 56.1,
+      "date": "2026-12-24",
+      "sma10": 54.49,
+      "below_sma10": false,
+      "consecutive_closes_below_10d": 0,
+      "sma200": 54.45,
+      "pct_vs_200d": 3.03
+    },
+    "vix": {
+      "close": 14.82,
+      "date": "2026-12-24",
+      "sma10": 19.96,
+      "below_sma10": true,
+      "consecutive_closes_below_10d": 6,
+      "sma200": 18.65,
+      "pct_vs_200d": -20.54
+    }
+  },
+  "manual_overrides": {
+    "gmi_fci_3m": null,
+    "global_m2_3m_z": null,
+    "gs_gross_leverage_pct": null,
+    "orcl_5y_cds_bps": null,
+    "srf_b": 0,
+    "notes": "Edit these values directly on GitHub whenever you pull them from your Friday Gemini report."
+  }
+}
