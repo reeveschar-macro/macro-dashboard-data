@@ -1,0 +1,582 @@
+{
+  "updated_at": "2026-12-28T10:02:36.958074+00:00",
+  "source": "Alternative.me Crypto Fear & Greed Index",
+  "source_url": "https://alternative.me/crypto/fear-and-greed-index/",
+  "current": {
+    "date": "2026-12-28",
+    "score": 13,
+    "classification": "Extreme Fear",
+    "streak": {
+      "classification": "Extreme Fear",
+      "days": 46,
+      "capped_at_window": false
+    },
+    "next_update_in_seconds": 50244
+  },
+  "comparisons": {
+    "yesterday": {
+      "date": "2026-12-27",
+      "score": 16,
+      "classification": "Extreme Fear"
+    },
+    "last_week": {
+      "date": "2026-12-21",
+      "score": 14,
+      "classification": "Extreme Fear"
+    },
+    "last_month": {
+      "date": "2026-11-28",
+      "score": 10,
+      "classification": "Extreme Fear"
+    }
+  },
+  "summary": {
+    "avg_7d": 13.4,
+    "avg_30d": 10.0,
+    "min_window": 5,
+    "max_window": 74,
+    "window_days": 90
+  },
+  "history": [
+    {
+      "date": "2026-09-30",
+      "timestamp": 1790726400,
+      "score": 71,
+      "classification": "Greed"
+    },
+    {
+      "date": "2026-10-01",
+      "timestamp": 1790812800,
+      "score": 74,
+      "classification": "Greed"
+    },
+    {
+      "date": "2026-10-02",
+      "timestamp": 1790899200,
+      "score": 72,
+      "classification": "Greed"
+    },
+    {
+      "date": "2026-10-03",
+      "timestamp": 1790985600,
+      "score": 67,
+      "classification": "Greed"
+    },
+    {
+      "date": "2026-10-04",
+      "timestamp": 1791072000,
+      "score": 65,
+      "classification": "Greed"
+    },
+    {
+      "date": "2026-10-05",
+      "timestamp": 1791158400,
+      "score": 70,
+      "classification": "Greed"
+    },
+    {
+      "date": "2026-10-06",
+      "timestamp": 1791244800,
+      "score": 73,
+      "classification": "Greed"
+    },
+    {
+      "date": "2026-10-07",
+      "timestamp": 1791331200,
+      "score": 71,
+      "classification": "Greed"
+    },
+    {
+      "date": "2026-10-08",
+      "timestamp": 1791417600,
+      "score": 64,
+      "classification": "Greed"
+    },
+    {
+      "date": "2026-10-09",
+      "timestamp": 1791504000,
+      "score": 59,
+      "classification": "Greed"
+    },
+    {
+      "date": "2026-10-10",
+      "timestamp": 1791590400,
+      "score": 64,
+      "classification": "Greed"
+    },
+    {
+      "date": "2026-10-11",
+      "timestamp": 1791676800,
+      "score": 61,
+      "classification": "Greed"
+    },
+    {
+      "date": "2026-10-12",
+      "timestamp": 1791763200,
+      "score": 69,
+      "classification": "Greed"
+    },
+    {
+      "date": "2026-10-13",
+      "timestamp": 1791849600,
+      "score": 57,
+      "classification": "Greed"
+    },
+    {
+      "date": "2026-10-14",
+      "timestamp": 1791936000,
+      "score": 62,
+      "classification": "Greed"
+    },
+    {
+      "date": "2026-10-15",
+      "timestamp": 1792022400,
+      "score": 53,
+      "classification": "Neutral"
+    },
+    {
+      "date": "2026-10-16",
+      "timestamp": 1792108800,
+      "score": 63,
+      "classification": "Greed"
+    },
+    {
+      "date": "2026-10-17",
+      "timestamp": 1792195200,
+      "score": 55,
+      "classification": "Greed"
+    },
+    {
+      "date": "2026-10-18",
+      "timestamp": 1792281600,
+      "score": 53,
+      "classification": "Neutral"
+    },
+    {
+      "date": "2026-10-19",
+      "timestamp": 1792368000,
+      "score": 59,
+      "classification": "Greed"
+    },
+    {
+      "date": "2026-10-20",
+      "timestamp": 1792454400,
+      "score": 55,
+      "classification": "Greed"
+    },
+    {
+      "date": "2026-10-21",
+      "timestamp": 1792540800,
+      "score": 63,
+      "classification": "Greed"
+    },
+    {
+      "date": "2026-10-22",
+      "timestamp": 1792627200,
+      "score": 68,
+      "classification": "Greed"
+    },
+    {
+      "date": "2026-10-23",
+      "timestamp": 1792713600,
+      "score": 50,
+      "classification": "Neutral"
+    },
+    {
+      "date": "2026-10-24",
+      "timestamp": 1792800000,
+      "score": 51,
+      "classification": "Neutral"
+    },
+    {
+      "date": "2026-10-25",
+      "timestamp": 1792886400,
+      "score": 54,
+      "classification": "Neutral"
+    },
+    {
+      "date": "2026-10-26",
+      "timestamp": 1792972800,
+      "score": 50,
+      "classification": "Neutral"
+    },
+    {
+      "date": "2026-10-27",
+      "timestamp": 1793059200,
+      "score": 48,
+      "classification": "Neutral"
+    },
+    {
+      "date": "2026-10-28",
+      "timestamp": 1793145600,
+      "score": 51,
+      "classification": "Neutral"
+    },
+    {
+      "date": "2026-10-29",
+      "timestamp": 1793232000,
+      "score": 51,
+      "classification": "Neutral"
+    },
+    {
+      "date": "2026-10-30",
+      "timestamp": 1793318400,
+      "score": 30,
+      "classification": "Fear"
+    },
+    {
+      "date": "2026-10-31",
+      "timestamp": 1793404800,
+      "score": 30,
+      "classification": "Fear"
+    },
+    {
+      "date": "2026-11-01",
+      "timestamp": 1793491200,
+      "score": 34,
+      "classification": "Fear"
+    },
+    {
+      "date": "2026-11-02",
+      "timestamp": 1793577600,
+      "score": 37,
+      "classification": "Fear"
+    },
+    {
+      "date": "2026-11-03",
+      "timestamp": 1793664000,
+      "score": 26,
+      "classification": "Fear"
+    },
+    {
+      "date": "2026-11-04",
+      "timestamp": 1793750400,
+      "score": 34,
+      "classification": "Fear"
+    },
+    {
+      "date": "2026-11-05",
+      "timestamp": 1793836800,
+      "score": 50,
+      "classification": "Neutral"
+    },
+    {
+      "date": "2026-11-06",
+      "timestamp": 1793923200,
+      "score": 28,
+      "classification": "Fear"
+    },
+    {
+      "date": "2026-11-07",
+      "timestamp": 1794009600,
+      "score": 25,
+      "classification": "Extreme Fear"
+    },
+    {
+      "date": "2026-11-08",
+      "timestamp": 1794096000,
+      "score": 28,
+      "classification": "Fear"
+    },
+    {
+      "date": "2026-11-09",
+      "timestamp": 1794182400,
+      "score": 29,
+      "classification": "Fear"
+    },
+    {
+      "date": "2026-11-10",
+      "timestamp": 1794268800,
+      "score": 32,
+      "classification": "Fear"
+    },
+    {
+      "date": "2026-11-11",
+      "timestamp": 1794355200,
+      "score": 29,
+      "classification": "Fear"
+    },
+    {
+      "date": "2026-11-12",
+      "timestamp": 1794441600,
+      "score": 28,
+      "classification": "Fear"
+    },
+    {
+      "date": "2026-11-13",
+      "timestamp": 1794528000,
+      "score": 20,
+      "classification": "Extreme Fear"
+    },
+    {
+      "date": "2026-11-14",
+      "timestamp": 1794614400,
+      "score": 13,
+      "classification": "Extreme Fear"
+    },
+    {
+      "date": "2026-11-15",
+      "timestamp": 1794700800,
+      "score": 10,
+      "classification": "Extreme Fear"
+    },
+    {
+      "date": "2026-11-16",
+      "timestamp": 1794787200,
+      "score": 10,
+      "classification": "Extreme Fear"
+    },
+    {
+      "date": "2026-11-17",
+      "timestamp": 1794873600,
+      "score": 12,
+      "classification": "Extreme Fear"
+    },
+    {
+      "date": "2026-11-18",
+      "timestamp": 1794960000,
+      "score": 11,
+      "classification": "Extreme Fear"
+    },
+    {
+      "date": "2026-11-19",
+      "timestamp": 1795046400,
+      "score": 10,
+      "classification": "Extreme Fear"
+    },
+    {
+      "date": "2026-11-20",
+      "timestamp": 1795132800,
+      "score": 12,
+      "classification": "Extreme Fear"
+    },
+    {
+      "date": "2026-11-21",
+      "timestamp": 1795219200,
+      "score": 12,
+      "classification": "Extreme Fear"
+    },
+    {
+      "date": "2026-11-22",
+      "timestamp": 1795305600,
+      "score": 11,
+      "classification": "Extreme Fear"
+    },
+    {
+      "date": "2026-11-23",
+      "timestamp": 1795392000,
+      "score": 11,
+      "classification": "Extreme Fear"
+    },
+    {
+      "date": "2026-11-24",
+      "timestamp": 1795478400,
+      "score": 11,
+      "classification": "Extreme Fear"
+    },
+    {
+      "date": "2026-11-25",
+      "timestamp": 1795564800,
+      "score": 13,
+      "classification": "Extreme Fear"
+    },
+    {
+      "date": "2026-11-26",
+      "timestamp": 1795651200,
+      "score": 11,
+      "classification": "Extreme Fear"
+    },
+    {
+      "date": "2026-11-27",
+      "timestamp": 1795737600,
+      "score": 12,
+      "classification": "Extreme Fear"
+    },
+    {
+      "date": "2026-11-28",
+      "timestamp": 1795824000,
+      "score": 10,
+      "classification": "Extreme Fear"
+    },
+    {
+      "date": "2026-11-29",
+      "timestamp": 1795910400,
+      "score": 11,
+      "classification": "Extreme Fear"
+    },
+    {
+      "date": "2026-11-30",
+      "timestamp": 1795996800,
+      "score": 19,
+      "classification": "Extreme Fear"
+    },
+    {
+      "date": "2026-12-01",
+      "timestamp": 1796083200,
+      "score": 12,
+      "classification": "Extreme Fear"
+    },
+    {
+      "date": "2026-12-02",
+      "timestamp": 1796169600,
+      "score": 12,
+      "classification": "Extreme Fear"
+    },
+    {
+      "date": "2026-12-03",
+      "timestamp": 1796256000,
+      "score": 13,
+      "classification": "Extreme Fear"
+    },
+    {
+      "date": "2026-12-04",
+      "timestamp": 1796342400,
+      "score": 6,
+      "classification": "Extreme Fear"
+    },
+    {
+      "date": "2026-12-05",
+      "timestamp": 1796428800,
+      "score": 9,
+      "classification": "Extreme Fear"
+    },
+    {
+      "date": "2026-12-06",
+      "timestamp": 1796515200,
+      "score": 8,
+      "classification": "Extreme Fear"
+    },
+    {
+      "date": "2026-12-07",
+      "timestamp": 1796601600,
+      "score": 6,
+      "classification": "Extreme Fear"
+    },
+    {
+      "date": "2026-12-08",
+      "timestamp": 1796688000,
+      "score": 7,
+      "classification": "Extreme Fear"
+    },
+    {
+      "date": "2026-12-09",
+      "timestamp": 1796774400,
+      "score": 5,
+      "classification": "Extreme Fear"
+    },
+    {
+      "date": "2026-12-10",
+      "timestamp": 1796860800,
+      "score": 5,
+      "classification": "Extreme Fear"
+    },
+    {
+      "date": "2026-12-11",
+      "timestamp": 1796947200,
+      "score": 5,
+      "classification": "Extreme Fear"
+    },
+    {
+      "date": "2026-12-12",
+      "timestamp": 1797033600,
+      "score": 7,
+      "classification": "Extreme Fear"
+    },
+    {
+      "date": "2026-12-13",
+      "timestamp": 1797120000,
+      "score": 7,
+      "classification": "Extreme Fear"
+    },
+    {
+      "date": "2026-12-14",
+      "timestamp": 1797206400,
+      "score": 6,
+      "classification": "Extreme Fear"
+    },
+    {
+      "date": "2026-12-15",
+      "timestamp": 1797292800,
+      "score": 5,
+      "classification": "Extreme Fear"
+    },
+    {
+      "date": "2026-12-16",
+      "timestamp": 1797379200,
+      "score": 6,
+      "classification": "Extreme Fear"
+    },
+    {
+      "date": "2026-12-17",
+      "timestamp": 1797465600,
+      "score": 8,
+      "classification": "Extreme Fear"
+    },
+    {
+      "date": "2026-12-18",
+      "timestamp": 1797552000,
+      "score": 10,
+      "classification": "Extreme Fear"
+    },
+    {
+      "date": "2026-12-19",
+      "timestamp": 1797638400,
+      "score": 12,
+      "classification": "Extreme Fear"
+    },
+    {
+      "date": "2026-12-20",
+      "timestamp": 1797724800,
+      "score": 13,
+      "classification": "Extreme Fear"
+    },
+    {
+      "date": "2026-12-21",
+      "timestamp": 1797811200,
+      "score": 14,
+      "classification": "Extreme Fear"
+    },
+    {
+      "date": "2026-12-22",
+      "timestamp": 1797897600,
+      "score": 12,
+      "classification": "Extreme Fear"
+    },
+    {
+      "date": "2026-12-23",
+      "timestamp": 1797984000,
+      "score": 10,
+      "classification": "Extreme Fear"
+    },
+    {
+      "date": "2026-12-24",
+      "timestamp": 1798070400,
+      "score": 13,
+      "classification": "Extreme Fear"
+    },
+    {
+      "date": "2026-12-25",
+      "timestamp": 1798156800,
+      "score": 15,
+      "classification": "Extreme Fear"
+    },
+    {
+      "date": "2026-12-26",
+      "timestamp": 1798243200,
+      "score": 15,
+      "classification": "Extreme Fear"
+    },
+    {
+      "date": "2026-12-27",
+      "timestamp": 1798329600,
+      "score": 16,
+      "classification": "Extreme Fear"
+    },
+    {
+      "date": "2026-12-28",
+      "timestamp": 1798416000,
+      "score": 13,
+      "classification": "Extreme Fear"
+    }
+  ]
+}
