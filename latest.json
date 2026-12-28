@@ -1,6 +1,6 @@
 {
   "schema_version": "lean-v2.1-json",
-  "updated_utc": "2026-12-27T16:59:03Z",
+  "updated_utc": "2026-12-28T21:59:33Z",
   "macro": {
     "unrate": {
       "value": 4.0,
@@ -72,7 +72,7 @@
     "us_excess_liquidity_pp": -1.74,
     "effr": {
       "value": 4.14,
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "chg_1obs": 0.0,
       "chg_lag": 0.0
     },
@@ -86,73 +86,73 @@
     },
     "bank_credit_t": {
       "value": 20.26,
-      "date": "2026-12-09",
-      "chg_1obs": 0.05,
-      "chg_lag": 0.1
+      "date": "2026-12-16",
+      "chg_1obs": 0.0,
+      "chg_lag": 0.09
     }
   },
   "fred": {
     "net_liquidity": {
-      "net_liquidity_t": 5.89,
-      "chg_1w_b": 14.8,
-      "chg_4w_b": 65.6,
-      "date": "2026-12-16"
+      "net_liquidity_t": 5.856,
+      "chg_1w_b": -33.9,
+      "chg_4w_b": 26.6,
+      "date": "2026-12-23"
     },
     "walcl_t": {
-      "value": 6.75,
-      "date": "2026-12-16",
-      "chg_1obs": 0.007,
-      "chg_lag": 0.009
+      "value": 6.758,
+      "date": "2026-12-23",
+      "chg_1obs": 0.008,
+      "chg_lag": 0.026
     },
     "tga_b": {
-      "value": 849.7,
-      "date": "2026-12-16",
-      "chg_1obs": -17.8,
-      "chg_lag": -66.9
+      "value": 900.4,
+      "date": "2026-12-23",
+      "chg_1obs": 50.7,
+      "chg_lag": -1.6
     },
     "on_rrp_b": {
       "value": 0.85,
-      "date": "2026-12-24",
-      "chg_1obs": -0.57,
-      "chg_lag": -18.65
+      "date": "2026-12-28",
+      "chg_1obs": 0.0,
+      "chg_lag": 0.38
     },
     "reserves_t": {
-      "value": 2.996,
-      "date": "2026-12-16",
-      "chg_1obs": 0.004,
-      "chg_lag": 0.016
+      "value": 2.95,
+      "date": "2026-12-23",
+      "chg_1obs": -0.046,
+      "chg_lag": -0.014
     },
     "srf_b": {
       "value": 0.0,
-      "date": "2026-12-24",
-      "chg_1obs": -0.001,
-      "chg_lag": 0.0
+      "date": "2026-12-28",
+      "chg_1obs": 0.0,
+      "chg_lag": -0.001
     },
     "sofr_iorb": {
-      "latest_bps": 4.0,
-      "avg_5d_bps": 2.6,
-      "date": "2026-12-23"
+      "latest_bps": 7.0,
+      "avg_5d_bps": 3.6,
+      "date": "2026-12-24"
     },
     "dgs2": {
       "value": 4.85,
-      "sma": 4.77,
+      "sma": 4.79,
       "below_sma": false,
       "consecutive_below": 0,
-      "chg_5obs_bps": 18.0,
-      "date": "2026-12-22"
+      "chg_5obs_bps": 4.0,
+      "date": "2026-12-24"
     },
     "dgs2_vs_effr_bps": 71.0,
     "dgs10": {
-      "value": 5.02,
-      "date": "2026-12-22",
-      "chg_1obs": 0.0,
-      "chg_lag": 0.18
+      "value": 5.04,
+      "date": "2026-12-24",
+      "chg_1obs": 0.01,
+      "chg_lag": 0.05
     },
     "tips_5y_real": {
       "value": 2.7,
-      "date": "2026-12-22",
-      "chg_1obs": -0.03,
-      "chg_lag": 0.07
+      "date": "2026-12-24",
+      "chg_1obs": 0.01,
+      "chg_lag": -0.01
     },
     "breakeven_5y5y": {
       "value": 2.18,
@@ -161,86 +161,86 @@
       "chg_lag": 0.03
     },
     "hy_oas_bps": {
-      "value": 355.0,
-      "date": "2026-12-23",
-      "chg_1obs": -3.0,
-      "chg_lag": -34.0
+      "value": 353.0,
+      "date": "2026-12-24",
+      "chg_1obs": -2.0,
+      "chg_lag": -18.0
     },
     "bbb_oas_bps": {
       "value": 121.0,
-      "date": "2026-12-23",
-      "chg_1obs": -1.0,
-      "chg_lag": -8.0
+      "date": "2026-12-24",
+      "chg_1obs": 0.0,
+      "chg_lag": -4.0
     }
   },
   "market": {
     "dxy": {
-      "close": 106.06,
-      "date": "2026-12-24",
-      "sma10": 106.08,
-      "below_sma10": true,
-      "consecutive_below_10d": 1,
-      "sma200": 100.85,
-      "pct_vs_200d": 5.17
+      "close": 106.43,
+      "date": "2026-12-28",
+      "sma10": 106.17,
+      "below_sma10": false,
+      "consecutive_below_10d": 0,
+      "sma200": 100.88,
+      "pct_vs_200d": 5.5
     },
     "spy": {
-      "close": 740.23,
-      "date": "2026-12-24",
-      "sma10": 716.88,
+      "close": 738.58,
+      "date": "2026-12-28",
+      "sma10": 720.21,
       "below_sma10": false,
       "consecutive_below_10d": 0,
-      "sma200": 737.04,
-      "pct_vs_200d": 0.43
+      "sma200": 737.4,
+      "pct_vs_200d": 0.16
     },
     "rsp": {
-      "close": 217.85,
-      "date": "2026-12-24",
-      "sma10": 212.94,
+      "close": 217.72,
+      "date": "2026-12-28",
+      "sma10": 213.52,
       "below_sma10": false,
       "consecutive_below_10d": 0,
-      "sma200": 210.75,
-      "pct_vs_200d": 3.37
+      "sma200": 210.87,
+      "pct_vs_200d": 3.25
     },
     "iwm": {
-      "close": 268.07,
-      "date": "2026-12-24",
-      "sma10": 263.9,
+      "close": 267.21,
+      "date": "2026-12-28",
+      "sma10": 264.3,
       "below_sma10": false,
       "consecutive_below_10d": 0,
-      "sma200": 280.38,
-      "pct_vs_200d": -4.39
+      "sma200": 280.48,
+      "pct_vs_200d": -4.73
     },
     "kre": {
-      "close": 61.54,
-      "date": "2026-12-24",
-      "sma10": 61.13,
+      "close": 61.48,
+      "date": "2026-12-28",
+      "sma10": 61.02,
       "below_sma10": false,
       "consecutive_below_10d": 0,
-      "sma200": 70.7,
-      "pct_vs_200d": -12.96
+      "sma200": 70.69,
+      "pct_vs_200d": -13.03
     },
     "xlf": {
-      "close": 56.1,
-      "date": "2026-12-24",
-      "sma10": 54.49,
+      "close": 55.98,
+      "date": "2026-12-28",
+      "sma10": 54.66,
       "below_sma10": false,
       "consecutive_below_10d": 0,
-      "sma200": 54.45,
-      "pct_vs_200d": 3.03
+      "sma200": 54.49,
+      "pct_vs_200d": 2.74
     },
     "vix": {
-      "close": 14.82,
-      "date": "2026-12-24",
-      "sma10": 19.96,
+      "close": 15.43,
+      "date": "2026-12-28",
+      "sma10": 19.18,
       "below_sma10": true,
-      "consecutive_below_10d": 6,
-      "sma200": 18.65,
-      "pct_vs_200d": -20.54
+      "consecutive_below_10d": 7,
+      "sma200": 18.62,
+      "pct_vs_200d": -17.11
     },
     "kre_vs_xlf_20d": {
-      "ratio": 1.097,
-      "chg_20d_pct": -11.23,
-      "date": "2026-12-24"
+      "ratio": 1.0982,
+      "chg_20d_pct": -10.77,
+      "date": "2026-12-28"
     }
   },
   "manual_overrides": {
