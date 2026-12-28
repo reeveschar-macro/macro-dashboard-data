@@ -4,7 +4,7 @@ on:
   schedule:
     # UTC time. Winter (GMT): 21:23 UK | Summer (BST): 22:23 UK.
     # Off-peak minute (:23) helps avoid busy top/half-hour GitHub queues.
-    - cron: '23 21 * * 2,5'
+    - cron: '23 21 * * 1-5'
   workflow_dispatch:
 
 permissions:
