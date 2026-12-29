@@ -1,32 +1,32 @@
 {
-  "updated_at": "2026-12-28T10:02:36.958074+00:00",
+  "updated_at": "2026-12-29T02:06:56.675624+00:00",
   "source": "Alternative.me Crypto Fear & Greed Index",
   "source_url": "https://alternative.me/crypto/fear-and-greed-index/",
   "current": {
-    "date": "2026-12-28",
-    "score": 13,
+    "date": "2026-12-29",
+    "score": 12,
     "classification": "Extreme Fear",
     "streak": {
       "classification": "Extreme Fear",
-      "days": 46,
+      "days": 47,
       "capped_at_window": false
     },
-    "next_update_in_seconds": 50244
+    "next_update_in_seconds": 78784
   },
   "comparisons": {
     "yesterday": {
-      "date": "2026-12-27",
-      "score": 16,
+      "date": "2026-12-28",
+      "score": 13,
       "classification": "Extreme Fear"
     },
     "last_week": {
-      "date": "2026-12-21",
-      "score": 14,
+      "date": "2026-12-22",
+      "score": 12,
       "classification": "Extreme Fear"
     },
     "last_month": {
-      "date": "2026-11-28",
-      "score": 10,
+      "date": "2026-11-29",
+      "score": 11,
       "classification": "Extreme Fear"
     }
   },
@@ -38,12 +38,6 @@
     "window_days": 90
   },
   "history": [
-    {
-      "date": "2026-09-30",
-      "timestamp": 1790726400,
-      "score": 71,
-      "classification": "Greed"
-    },
     {
       "date": "2026-10-01",
       "timestamp": 1790812800,
@@ -576,6 +570,12 @@
       "date": "2026-12-28",
       "timestamp": 1798416000,
       "score": 13,
+      "classification": "Extreme Fear"
+    },
+    {
+      "date": "2026-12-29",
+      "timestamp": 1798502400,
+      "score": 12,
       "classification": "Extreme Fear"
     }
   ]
