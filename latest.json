@@ -1,6 +1,6 @@
 {
   "schema_version": "lean-v2.1-json",
-  "updated_utc": "2026-12-31T21:57:33Z",
+  "updated_utc": "2026-12-31T23:38:18Z",
   "macro": {
     "unrate": {
       "value": 4.0,
@@ -80,9 +80,10 @@
       "value": 0.23,
       "sma": 0.33,
       "below_sma": true,
-      "consecutive_below": 53,
+      "consecutive_below": 54,
       "chg_5obs_bps": 6.0,
-      "date": "2026-12-31"
+      "date": "2026-12-31",
+      "source": "FRED"
     },
     "bank_credit_t": {
       "value": 20.26,
@@ -135,18 +136,20 @@
     },
     "dgs2": {
       "value": 4.98,
-      "sma": 4.98,
+      "sma": 4.85,
       "below_sma": false,
       "consecutive_below": 0,
-      "chg_5obs_bps": -2.0,
-      "date": "2026-12-31"
+      "chg_5obs_bps": 12.0,
+      "date": "2026-12-31",
+      "source": "US Treasury CMT"
     },
-    "dgs2_vs_effr_bps": 69.0,
+    "dgs2_vs_effr_bps": 84.0,
     "dgs10": {
       "value": 5.21,
       "date": "2026-12-31",
-      "chg_1obs": -0.01,
-      "chg_lag": 0.04
+      "chg_1obs": 0.15,
+      "chg_lag": 0.18,
+      "source": "US Treasury CMT"
     },
     "tips_5y_real": {
       "value": 2.72,
@@ -155,10 +158,10 @@
       "chg_lag": 0.02
     },
     "breakeven_5y5y": {
-      "value": 2.17,
-      "date": "2026-12-30",
-      "chg_1obs": -0.03,
-      "chg_lag": 0.01
+      "value": 2.18,
+      "date": "2026-12-31",
+      "chg_1obs": 0.01,
+      "chg_lag": 0.02
     },
     "hy_oas_bps": {
       "value": 356.0,
@@ -175,13 +178,13 @@
   },
   "market": {
     "dxy": {
-      "close": 107.47,
+      "close": 107.45,
       "date": "2026-12-31",
       "sma10": 106.47,
       "below_sma10": false,
       "consecutive_below_10d": 0,
       "sma200": 100.99,
-      "pct_vs_200d": 6.42
+      "pct_vs_200d": 6.4
     },
     "spy": {
       "close": 723.41,
@@ -243,14 +246,20 @@
       "date": "2026-12-31"
     }
   },
-"manual_overrides": {
+  "manual_overrides": {
     "gmi_fci_3m": 49.83,
     "global_m2_3m_z": null,
     "gs_gross_leverage_pct": 309.8,
     "orcl_5y_cds_bps": 355,
     "srf_b": 0,
-  "dgs2_override": { "value": 4.98, "date": "2026-12-31" },
- "dgs10_override": { "value": 5.21, "date": "2026-12-31" },
+    "dgs2_override": {
+      "value": 4.98,
+      "date": "2026-12-31"
+    },
+    "dgs10_override": {
+      "value": 5.21,
+      "date": "2026-12-31"
+    },
     "notes": "Updated Dec 31, 2026: GMI FCI from @Real Vision; GS gross leverage Dec 23; ORCL 5Y CDS approx. Dec 31."
   }
 }
