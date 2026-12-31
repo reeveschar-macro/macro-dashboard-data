@@ -243,12 +243,12 @@
       "date": "2026-12-31"
     }
   },
-  "manual_overrides": {
-    "gmi_fci_3m": null,
+"manual_overrides": {
+    "gmi_fci_3m": 49.83,
     "global_m2_3m_z": null,
-    "gs_gross_leverage_pct": null,
-    "orcl_5y_cds_bps": null,
+    "gs_gross_leverage_pct": 309.8,
+    "orcl_5y_cds_bps": 355,
     "srf_b": 0,
-    "notes": "Edit these values directly on GitHub whenever you pull them from your Friday Gemini report."
+    "notes": "Updated Dec 31, 2026: GMI FCI from @Real Vision; GS gross leverage Dec 23; ORCL 5Y CDS approx. Dec 31."
   }
 }
