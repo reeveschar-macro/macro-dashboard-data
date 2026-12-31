@@ -1,6 +1,9 @@
+import io
 import json
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.request import Request, urlopen
+
 import pandas as pd
 import yfinance as yf
 
@@ -12,27 +15,164 @@ FRED_BASE = "https://fred.stlouisfed.org/graph/fredgraph.csv?id="
 def load_fred(series_id: str) -> pd.DataFrame:
     df = pd.read_csv(f"{FRED_BASE}{series_id}")
     date_col, val_col = df.columns[0], df.columns[1]
-    df[date_col] = pd.to_datetime(df[date_col], errors="coerce")
+    df[date_col] = pd.to_datetime(df[date_col], errors="coerce").dt.normalize()
     df[val_col] = pd.to_numeric(df[val_col], errors="coerce")
     df = df.dropna(subset=[date_col, val_col]).sort_values(date_col)
     df.columns = ["date", "value"]
     return df.reset_index(drop=True)
 
 
+def fetch_treasury_cmt_df() -> pd.DataFrame:
+    """Fetch US Treasury Daily Par Yield Curve CMT rates for prior + current year."""
+    year = datetime.now(timezone.utc).year
+    frames = []
+    for y in (year - 1, year):
+        url = (
+            "https://home.treasury.gov/resource-center/data-chart-center/"
+            f"interest-rates/daily-treasury-rates.csv/{y}/all"
+            f"?type=daily_treasury_yield_curve&field_tdr_date_value={y}&page&_format=csv"
+        )
+        try:
+            req = Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urlopen(req, timeout=15) as resp:
+                text = resp.read().decode("utf-8-sig")
+            df = pd.read_csv(io.StringIO(text))
+            df.columns = [c.strip() for c in df.columns]
+            if "Date" not in df.columns:
+                continue
+            df["date"] = pd.to_datetime(df["Date"], errors="coerce").dt.normalize()
+            keep = ["date"]
+            for col in ("2 Yr", "10 Yr"):
+                if col in df.columns:
+                    df[col] = pd.to_numeric(df[col], errors="coerce")
+                    keep.append(col)
+            frames.append(df[keep].dropna(subset=["date"]))
+        except Exception as e:
+            print(f"[WARN] Treasury CMT {y}: {e}")
+    if not frames:
+        return pd.DataFrame(columns=["date", "2 Yr", "10 Yr"])
+    out = (
+        pd.concat(frames, ignore_index=True)
+        .drop_duplicates(subset=["date"], keep="last")
+        .sort_values("date")
+        .reset_index(drop=True)
+    )
+    return out
+
+
+def apply_dated_override(df: pd.DataFrame, override_obj, label: str = "manual_override"):
+    """Append {"value": x, "date": "YYYY-MM-DD"} only if strictly newer than df."""
+    if not isinstance(override_obj, dict):
+        return df, None
+    raw_val = override_obj.get("value")
+    raw_date = override_obj.get("date")
+    if raw_val is None or not raw_date:
+        return df, None
+    try:
+        ov_date = pd.to_datetime(raw_date).normalize()
+        ov_val = float(raw_val)
+    except Exception as e:
+        print(f"[WARN] Bad dated override {override_obj}: {e}")
+        return df, None
+    if df.empty or ov_date > df["date"].max():
+        row = pd.DataFrame([{"date": ov_date, "value": ov_val}])
+        out = pd.concat([df, row], ignore_index=True).sort_values("date").reset_index(drop=True)
+        return out, label
+    return df, None
+
+
+def load_yield_series(
+    fred_id: str,
+    treasury_col: str,
+    treasury_df: pd.DataFrame,
+    override_obj=None,
+):
+    """Load FRED series, append newer Treasury CMT rows, then newer dated override."""
+    try:
+        df = load_fred(fred_id)
+    except Exception as e:
+        print(f"[WARN] FRED {fred_id}: {e}")
+        df = pd.DataFrame(columns=["date", "value"])
+
+    source = "FRED"
+    fred_max = df["date"].max() if not df.empty else None
+
+    if not treasury_df.empty and treasury_col in treasury_df.columns:
+        extra = treasury_df[["date", treasury_col]].rename(columns={treasury_col: "value"}).dropna()
+        if fred_max is not None:
+            extra = extra[extra["date"] > fred_max]
+        if not extra.empty:
+            df = pd.concat([df, extra], ignore_index=True).sort_values("date").reset_index(drop=True)
+            source = "US Treasury CMT"
+
+    df, ov_src = apply_dated_override(df, override_obj, "manual_override")
+    if ov_src:
+        source = ov_src
+    return df, source
+
+
+def build_spread_df(base_df: pd.DataFrame, long_df: pd.DataFrame, short_df: pd.DataFrame):
+    """Keep FRED T10Y2Y history and append (10Y - 2Y) only for newer matching dates."""
+    if long_df.empty or short_df.empty:
+        return base_df, "FRED"
+    spread = pd.merge(
+        long_df.rename(columns={"value": "long"}),
+        short_df.rename(columns={"value": "short"}),
+        on="date",
+        how="inner",
+    )
+    if spread.empty:
+        return base_df, "FRED"
+    spread["value"] = spread["long"] - spread["short"]
+    spread = spread[["date", "value"]]
+    if not base_df.empty:
+        spread = spread[spread["date"] > base_df["date"].max()]
+    if spread.empty:
+        return base_df, "FRED"
+    out = pd.concat([base_df, spread], ignore_index=True).sort_values("date").reset_index(drop=True)
+    return out, "derived_from_10y_2y"
+
+
+def compute_level(df: pd.DataFrame, scale: float = 1.0, decimals: int = 2, wow_lag: int = 5):
+    if df is None or df.empty:
+        return None
+    v = round(float(df["value"].iloc[-1]) * scale, decimals)
+    prev = round(float(df["value"].iloc[-2]) * scale, decimals) if len(df) >= 2 else None
+    lag = round(float(df["value"].iloc[-(wow_lag + 1)]) * scale, decimals) if len(df) > wow_lag else None
+    return {
+        "value": v,
+        "date": df["date"].iloc[-1].strftime("%Y-%m-%d"),
+        "chg_1obs": round(v - prev, decimals) if prev is not None else None,
+        "chg_lag": round(v - lag, decimals) if lag is not None else None,
+    }
+
+
+def compute_sma_series(df: pd.DataFrame, window: int = 10, decimals: int = 2):
+    if df is None or len(df) < max(window, 6):
+        return None
+    sma = df["value"].rolling(window).mean()
+    streak_below = 0
+    for flag in (df["value"] < sma).iloc[::-1]:
+        if bool(flag):
+            streak_below += 1
+        else:
+            break
+    last = float(df["value"].iloc[-1])
+    prev_5 = float(df["value"].iloc[-6])
+    sma_last = float(sma.iloc[-1])
+    return {
+        "value": round(last, decimals),
+        "sma": round(sma_last, decimals),
+        "below_sma": bool(last < sma_last),
+        "consecutive_below": streak_below,
+        "chg_5obs_bps": round((last - prev_5) * 100.0, 0),
+        "date": df["date"].iloc[-1].strftime("%Y-%m-%d"),
+    }
+
+
 def fetch_level(series_id: str, scale: float = 1.0, decimals: int = 2, wow_lag: int = 5):
     try:
-        df = load_fred(series_id)
-        if df.empty:
-            return None
-        v = round(float(df["value"].iloc[-1]) * scale, decimals)
-        prev = round(float(df["value"].iloc[-2]) * scale, decimals) if len(df) >= 2 else None
-        lag = round(float(df["value"].iloc[-(wow_lag + 1)]) * scale, decimals) if len(df) > wow_lag else None
-        return {
-            "value": v,
-            "date": df["date"].iloc[-1].strftime("%Y-%m-%d"),
-            "chg_1obs": round(v - prev, decimals) if prev is not None else None,
-            "chg_lag": round(v - lag, decimals) if lag is not None else None,
-        }
+        return compute_level(load_fred(series_id), scale=scale, decimals=decimals, wow_lag=wow_lag)
     except Exception as e:
         print(f"[WARN] FRED {series_id}: {e}")
         return None
@@ -40,27 +180,7 @@ def fetch_level(series_id: str, scale: float = 1.0, decimals: int = 2, wow_lag: 
 
 def fetch_sma_series(series_id: str, window: int = 10, decimals: int = 2):
     try:
-        df = load_fred(series_id)
-        if len(df) < max(window, 6):
-            return None
-        sma = df["value"].rolling(window).mean()
-        streak_below = 0
-        for flag in (df["value"] < sma).iloc[::-1]:
-            if bool(flag):
-                streak_below += 1
-            else:
-                break
-        last = float(df["value"].iloc[-1])
-        prev_5 = float(df["value"].iloc[-6])
-        sma_last = float(sma.iloc[-1])
-        return {
-            "value": round(last, decimals),
-            "sma": round(sma_last, decimals),
-            "below_sma": bool(last < sma_last),
-            "consecutive_below": streak_below,
-            "chg_5obs_bps": round((last - prev_5) * 100.0, 0),
-            "date": df["date"].iloc[-1].strftime("%Y-%m-%d"),
-        }
+        return compute_sma_series(load_fred(series_id), window=window, decimals=decimals)
     except Exception as e:
         print(f"[WARN] FRED SMA {series_id}: {e}")
         return None
@@ -197,6 +317,31 @@ def fetch_ratio_20d(sym_num: str, sym_den: str):
         return None
 
 
+# --- 0) Manual Overrides (loaded first so optional dated yield overrides apply below) ---
+manual_overrides = OLD_DATA.get("manual_overrides", {
+    "gmi_fci_3m": None,
+    "global_m2_3m_z": None,
+    "gs_gross_leverage_pct": None,
+    "orcl_5y_cds_bps": None,
+    "srf_b": 0,
+    "notes": "Edit these values directly on GitHub whenever you pull them from your Friday Gemini report."
+})
+
+# --- Fetch Treasury CMT once and build synced 2Y, 10Y, and 10Y-2Y series ---
+treasury_cmt_df = fetch_treasury_cmt_df()
+dgs2_df, dgs2_src = load_yield_series(
+    "DGS2", "2 Yr", treasury_cmt_df, manual_overrides.get("dgs2_override")
+)
+dgs10_df, dgs10_src = load_yield_series(
+    "DGS10", "10 Yr", treasury_cmt_df, manual_overrides.get("dgs10_override")
+)
+try:
+    t10y2y_base_df = load_fred("T10Y2Y")
+except Exception as e:
+    print(f"[WARN] FRED T10Y2Y: {e}")
+    t10y2y_base_df = pd.DataFrame(columns=["date", "value"])
+t10y2y_df, t10y2y_src = build_spread_df(t10y2y_base_df, dgs10_df, dgs2_df)
+
 # --- 1) Macro / Real Economy (Card 1 / Scorecard 03) ---
 old_macro = OLD_DATA.get("macro", {})
 m2 = fetch_growth("M2SL", "monthly") or old_macro.get("m2_us")
@@ -206,6 +351,10 @@ us_excess_liq_pp = (
     if (m2 and gdp and m2.get("ann_6m_pct") is not None and gdp.get("ann_2q_pct") is not None)
     else old_macro.get("us_excess_liquidity_pp")
 )
+
+t10y2y_bps = compute_sma_series(t10y2y_df, window=100, decimals=2) or old_macro.get("t10y2y_bps")
+if t10y2y_bps is not None and t10y2y_df is not None and not t10y2y_df.empty:
+    t10y2y_bps["source"] = t10y2y_src
 
 macro_data = {
     "unrate": fetch_level("UNRATE", 1.0, 1, wow_lag=1) or old_macro.get("unrate"),
@@ -220,13 +369,20 @@ macro_data = {
     "gdp_nominal": gdp,
     "us_excess_liquidity_pp": us_excess_liq_pp,
     "effr": fetch_level("EFFR", 1.0, 2, wow_lag=5) or old_macro.get("effr"),
-    "t10y2y_bps": fetch_sma_series("T10Y2Y", window=100, decimals=2) or old_macro.get("t10y2y_bps"),
+    "t10y2y_bps": t10y2y_bps,
     "bank_credit_t": fetch_level("TOTBKCR", 1 / 1_000, 2, wow_lag=4) or old_macro.get("bank_credit_t"),
 }
 
 # --- 2) Liquidity & Credit Plumbing (Cards 1–3) ---
 old_fred = OLD_DATA.get("fred", {})
-dgs2 = fetch_sma_series("DGS2", window=10, decimals=2) or old_fred.get("dgs2")
+dgs2 = compute_sma_series(dgs2_df, window=10, decimals=2) or old_fred.get("dgs2")
+if dgs2 is not None and dgs2_df is not None and not dgs2_df.empty:
+    dgs2["source"] = dgs2_src
+
+dgs10 = compute_level(dgs10_df, 1.0, 2, wow_lag=5) or old_fred.get("dgs10")
+if dgs10 is not None and dgs10_df is not None and not dgs10_df.empty:
+    dgs10["source"] = dgs10_src
+
 effr_val = macro_data["effr"]["value"] if macro_data.get("effr") else None
 dgs2_vs_effr_bps = (
     round((dgs2["value"] - effr_val) * 100.0, 0)
@@ -244,7 +400,7 @@ fred_data = {
     "sofr_iorb": fetch_sofr_iorb() or old_fred.get("sofr_iorb"),
     "dgs2": dgs2,
     "dgs2_vs_effr_bps": dgs2_vs_effr_bps,
-    "dgs10": fetch_level("DGS10", 1.0, 2, wow_lag=5) or old_fred.get("dgs10"),
+    "dgs10": dgs10,
     "tips_5y_real": fetch_level("DFII5", 1.0, 2, wow_lag=5) or old_fred.get("tips_5y_real"),
     "breakeven_5y5y": fetch_level("T5YIFR", 1.0, 2, wow_lag=5) or old_fred.get("breakeven_5y5y"),
     "hy_oas_bps": fetch_level("BAMLH0A0HYM2", 100.0, 0, wow_lag=5) or old_fred.get("hy_oas_bps"),
@@ -265,31 +421,6 @@ symbols = {
 market_data = {k: fetch_ticker(sym) or old_mkt.get(k) for k, sym in symbols.items()}
 market_data["kre_vs_xlf_20d"] = fetch_ratio_20d("KRE", "XLF") or old_mkt.get("kre_vs_xlf_20d")
 
-# --- 4) Manual Overrides (seeded with 25 Dec 2026 baseline; edit directly on GitHub) ---
-manual_overrides = OLD_DATA.get("manual_overrides", {
-    "ism_mfg": 55.4,
-    "ism_mfg_new_orders": 56.9,
-    "ism_svc": 55.8,
-    "ism_svc_new_orders": 61.9,
-    "global_excess_liquidity_pp": -1.74,
-    "narrow_excess_liquidity_pp": -10.34,
-    "gmi_fci_3m": 50.29,
-    "gmi_fci_prev": 53.48,
-    "gmi_fci_status": "Red",
-    "gmi_global_liq_t": 142.79,
-    "gmi_global_liq_yoy_pct": 3.48,
-    "global_m2_3m_z_positive": False,
-    "pboc_stance": "Supportive",
-    "gs_gross_leverage_pct": 314,
-    "gs_gross_leverage_pctile": 96,
-    "hyperscaler_capex_b": 600,
-    "tech_ig_ytd_b": 200,
-    "orcl_5y_cds_bps": 385,
-    "abs_a_minus_status": "Elevated",
-    "prior_washout_active": True,
-    "notes": "Update ISM monthly & proprietary/credit figures weekly from your Friday Gemini report."
-})
-
 payload = {
     "schema_version": "lean-v2.1-json",
     "updated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -300,4 +431,8 @@ payload = {
 }
 
 OUT_PATH.write_text(json.dumps(payload, indent=2, allow_nan=False))
-print("Successfully wrote latest.json")
+print(
+    f"Successfully wrote latest.json "
+    f"(dgs2={dgs2['value'] if dgs2 else None} [{dgs2_src}], "
+    f"dgs10={dgs10['value'] if dgs10 else None} [{dgs10_src}])"
+)
