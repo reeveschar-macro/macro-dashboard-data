@@ -249,6 +249,8 @@
     "gs_gross_leverage_pct": 309.8,
     "orcl_5y_cds_bps": 355,
     "srf_b": 0,
+  "dgs2_override": { "value": 4.98, "date": "2026-12-31" },
+ "dgs10_override": { "value": 5.21, "date": "2026-12-31" },
     "notes": "Updated Dec 31, 2026: GMI FCI from @Real Vision; GS gross leverage Dec 23; ORCL 5Y CDS approx. Dec 31."
   }
 }
