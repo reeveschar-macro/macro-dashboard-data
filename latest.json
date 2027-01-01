@@ -246,11 +246,27 @@
       "date": "2026-12-31"
     }
   },
-  "manual_overrides": {
-    "gmi_fci_3m": 49.83,
+ "manual_overrides": {
+    "gmi_fci_3m": 49.87,
+    "gmi_fci_prev": 53.49,
+    "gmi_fci_status": "Red",
+    "gmi_global_liq_t": 142.37,
+    "gmi_global_liq_yoy_pct": 2.17,
     "global_m2_3m_z": null,
+    "global_m2_3m_z_positive": false,
+    "global_excess_liquidity_pp": -1.74,
+    "narrow_excess_liquidity_pp": -10.34,
+    "ism_mfg": 55.4,
+    "ism_mfg_new_orders": 56.9,
+    "ism_svc": 55.8,
+    "ism_svc_new_orders": 61.9,
+    "pboc_stance": "Neutral-Supportive (Net-Zero MLF)",
     "gs_gross_leverage_pct": 309.8,
+    "gs_gross_leverage_pctile": 96,
+    "hyperscaler_capex_b": 600,
+    "tech_ig_ytd_b": 200,
     "orcl_5y_cds_bps": 355,
+    "abs_a_minus_status": "Elevated",
     "srf_b": 0,
     "dgs2_override": {
       "value": 4.98,
@@ -260,6 +276,7 @@
       "value": 5.21,
       "date": "2026-12-31"
     },
-    "notes": "Updated Dec 31, 2026: GMI FCI from @Real Vision; GS gross leverage Dec 23; ORCL 5Y CDS approx. Dec 31."
+    "prior_washout_active": false,
+    "notes": "Updated Jan 1, 2027: Real Vision GMI live as_of 2027-01-01 (FCI 3m 49.87 vs 53.49 Nov, GLI $142.37T / +2.17% YoY, ISM Mfg 55.4 / NO 56.9, Global/Narrow excess liq -1.74/-10.34 pp). Preserved Dec 31 overrides (DGS2 4.98, DGS10 5.21, SRF 0) & GS leverage 309.8 (Dec 23); ORCL 5Y CDS approx. Dec 31. Services ISM, M2 z, PBoC, AI CapEx/credit, and washout carried forward."
   }
 }
