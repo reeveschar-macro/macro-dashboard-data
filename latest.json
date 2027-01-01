@@ -1,6 +1,6 @@
 {
   "schema_version": "lean-v2.1-json",
-  "updated_utc": "2026-12-31T23:38:18Z",
+  "updated_utc": "2027-01-01T21:55:13Z",
   "macro": {
     "unrate": {
       "value": 4.0,
@@ -178,13 +178,13 @@
   },
   "market": {
     "dxy": {
-      "close": 107.45,
+      "close": 107.44,
       "date": "2026-12-31",
       "sma10": 106.47,
       "below_sma10": false,
       "consecutive_below_10d": 0,
       "sma200": 100.99,
-      "pct_vs_200d": 6.4
+      "pct_vs_200d": 6.39
     },
     "spy": {
       "close": 723.41,
