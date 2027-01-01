@@ -267,7 +267,7 @@
     "tech_ig_ytd_b": 200,
     "orcl_5y_cds_bps": 355,
     "abs_a_minus_status": "Elevated",
-    "srf_b": 0,
+    "srf_b": 20.5,
     "dgs2_override": {
       "value": 4.98,
       "date": "2026-12-31"
